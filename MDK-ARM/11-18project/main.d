@@ -22,6 +22,8 @@
 11-18project\main.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_dma.h
 11-18project\main.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_dma_ex.h
 11-18project\main.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_cortex.h
+11-18project\main.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_adc.h
+11-18project\main.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_adc_ex.h
 11-18project\main.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash.h
 11-18project\main.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_ex.h
 11-18project\main.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_i2c.h
@@ -37,3 +39,6 @@
 11-18project\main.o: ../Drivers/Function/MPU6050.h
 11-18project\main.o: ../Drivers/CMSIS/Include/core_cm3.h
 11-18project\main.o: ../Drivers/Function/UART.h
+11-18project\main.o: ../Drivers/Function/No_Mcu_Ganv_Grayscale_Sensor_Config.h
+11-18project\main.o: D:\Hard_develop\keil5\Core\ARM\ARMCC\Bin\..\include\string.h
+11-18project\main.o: ../Drivers/Function/adc.h
