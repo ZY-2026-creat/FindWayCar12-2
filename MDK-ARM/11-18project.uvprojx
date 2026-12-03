@@ -696,6 +696,16 @@
               <FileType>1</FileType>
               <FilePath>..\Drivers\Function\adc.c</FilePath>
             </File>
+            <File>
+              <FileName>FindLine.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\Function\FindLine.c</FilePath>
+            </File>
+            <File>
+              <FileName>FindLine.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Drivers\Function\FindLine.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

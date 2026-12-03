@@ -1,5 +1,7 @@
 #include "No_Mcu_Ganv_Grayscale_Sensor_Config.h"
 
+No_MCU_Sensor sensor;
+
 /* 函数功能：采集8个通道的模拟值并进行均值滤波
    参数说明：result - 存储8个通道处理结果的数组 */
 void Get_Analog_value(unsigned short *result)
@@ -200,12 +202,14 @@ unsigned char Get_Anolog_Value(No_MCU_Sensor*sensor,unsigned short *result)
 		return 1;
 }
 
-//初始化函数，让数值归一化，场地，传感器高度改变时需要重新标定
+/*初始化函数，让数值归一化，场地，传感器高度改变时需要重新标定*/
 unsigned char Seensor_StartInit(void)
 {
 	unsigned short white[8] = {2640, 2500, 2750, 1900, 3156, 3100, 3195, 2418};
 	unsigned short black[8] = {100, 100, 102, 105, 106, 107, 105, 105};
 	
 	No_MCU_Ganv_Sensor_Init_Frist(&sensor);              // 清零
-	No_MCU_Ganv_Sensor_Init(&sensor, white, black);  
+	No_MCU_Ganv_Sensor_Init(&sensor, white, black);
+
+	return 1;
 }

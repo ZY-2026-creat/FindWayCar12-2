@@ -26,6 +26,7 @@
 #include "PID.h"
 #include "MPU6050.h"
 #include "No_Mcu_Ganv_Grayscale_Sensor_Config.h"
+#include "FindLine.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -124,26 +125,27 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-	//Speed_Init();
-	//Motor_Start(0);
-	//HAL_TIM_PeriodElapsedCallback(&htim1);
+	Speed_Init();
+	Motor_Start(0);
+	HAL_TIM_PeriodElapsedCallback(&htim1);
 	//MPU6050_Certain_Init();
 	//HAL_Delay(50);
 	//MPU6050_Calibrate();
 	//UART_Printf("%d\r\n", MPU6050_Read_Reg(MPU6050_WHO_AM_I));
-
-	unsigned short a[8];
-	No_MCU_Ganv_Sensor_Init_Frist(&sensor);
+	Seensor_StartInit();
+	
   while (1)
   {
+		
 		//MPU6050_Proc();
 //		static uint32_t last_print = 0;
 //		if(HAL_GetTick() - last_print >= 10){ last_print = HAL_GetTick(); Speed_Printf(); }
-    Get_Anolog_Value(&sensor, a);
-		UART_Printf("%d,%d,%d,%d,%d,%d,%d,%d\r\n",
-                a[0],a[1],a[2],a[3],a[4],a[5],a[6],a[7]);
-    HAL_Delay(200);
-    /* USER CODE END WHILE */
+    No_Mcu_Ganv_Sensor_Task_Without_tick(&sensor);
+		Car_FindLine(&pid_left, &pid_right, &sensor);
+		UART_Printf("%d,%.2f,%.2f\r\n", 
+		Count_Weight(&sensor), speedData.rmp_l, speedData.rmp_r);
+		
+		/* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
   }

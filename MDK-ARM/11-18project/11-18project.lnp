@@ -29,6 +29,7 @@
 "11-18project\action.o"
 "11-18project\no_mcu_ganv_grayscale_sensor.o"
 "11-18project\adc.o"
+"11-18project\findline.o"
 --strict --scatter "11-18project\11-18project.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

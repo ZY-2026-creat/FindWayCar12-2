@@ -83,6 +83,8 @@ unsigned char Get_Digtal_For_User(No_MCU_Sensor* sensor);          									// �
 unsigned char Get_Normalize_For_User(No_MCU_Sensor* sensor,unsigned short* result); // 获取归一化值
 unsigned char Get_Anolog_Value(No_MCU_Sensor* sensor,unsigned short* result);       // 获取模拟值
 
+unsigned char Seensor_StartInit(void);
+
 #ifdef __cplusplus
 }
 #endif
