@@ -86,8 +86,6 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 		else bad_cnt_r = 0;
 		if(bad_cnt_l >= 3) speedData.rmp_l = m_rmp_l * speedData.dir_l;
 		if(bad_cnt_r >= 3) speedData.rmp_r = m_rmp_r * speedData.dir_r;
-
-		PID_Speed(&pid_left, &pid_right, 25.0f, 25.0f);
 		
 		speed_l = speedData.rmp_l;
 		speed_r = speedData.rmp_r;
