@@ -6,5 +6,6 @@
 
 int32_t Count_Weight(No_MCU_Sensor *sensor);
 unsigned char Car_FindLine(volatile PID_t *pid_l, volatile PID_t *pid_r, No_MCU_Sensor *sensor);
+unsigned char Check_Offline(No_MCU_Sensor *sensor);
 
 #endif

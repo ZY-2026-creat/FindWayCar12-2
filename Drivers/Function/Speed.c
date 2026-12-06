@@ -3,10 +3,7 @@
 #include "PID.h"
 
 volatile SpeedData speedData;//通过extern引用同一个变量
-extern TIM_HandleTypeDef htim3;
-extern TIM_HandleTypeDef htim4;
-extern TIM_HandleTypeDef htim1;
-extern UART_HandleTypeDef huart1;
+
 
 static volatile float speed_l,speed_r;
 //在stm32fxx_it.c文件中得到相邻两个脉冲的时间间隔
@@ -35,7 +32,7 @@ void Speed_Init(void)
 	GPIO_InitTypeDef gi = {0};
 	gi.Pin = GPIO_PIN_6;
 	gi.Mode = GPIO_MODE_IT_RISING;
-	gi.Pull = GPIO_NOPULL;
+	gi.Pull = GPIO_PULLUP;
 	HAL_GPIO_Init(GPIOA, &gi);
 	//EXTI7
 	gi.Pin = GPIO_PIN_7;
@@ -71,13 +68,20 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 		}
 		else speedData.dir_r = 1;
 		//读取CNT的数值
-		uint16_t cnt_l = __HAL_TIM_GET_COUNTER(&htim3);
-		uint16_t cnt_r = __HAL_TIM_GET_COUNTER(&htim4);//获取10ms内的计数
-		__HAL_TIM_SET_COUNTER(&htim3, 0);
-		__HAL_TIM_SET_COUNTER(&htim4, 0);//清零等待下一次计数
-		//交叉验证(检验测周法是否失准)
-		float m_rmp_l = (float)cnt_l * 4.1209f;
-		float m_rmp_r = (float)cnt_r * 4.1209f;
+		static uint16_t cnt_pre_l = 0, cnt_pre_r = 0;
+
+		uint16_t cnt_now_l = __HAL_TIM_GET_COUNTER(&htim3);
+		uint16_t cnt_now_r = __HAL_TIM_GET_COUNTER(&htim4);
+
+		int16_t delta_l = (int16_t)(cnt_now_l - cnt_pre_l);   // 自动处理回绕，向下数为负
+		int16_t delta_r = (int16_t)(cnt_now_r - cnt_pre_r);
+
+		cnt_pre_l = cnt_now_l;
+		cnt_pre_r = cnt_now_r;
+
+		float m_rmp_l = fabsf((float)delta_l) * 4.1209f;
+		float m_rmp_r = fabsf((float)delta_r) * 4.1209f;
+		
 		static int16_t bad_cnt_l = 0;
 		static int16_t bad_cnt_r = 0;
 		if(fabs(m_rmp_l - fabs(speedData.rmp_l)) > 5.0f * fabs(speedData.rmp_l)) bad_cnt_l++;

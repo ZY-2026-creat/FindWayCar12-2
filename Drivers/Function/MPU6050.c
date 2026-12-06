@@ -226,7 +226,11 @@ static void I2C1_BusRecovery(void)
     I2C1_ReInit();
 }
 
-/*确认初始化函数*/
+/*
+*确保初始化函数
+*防止初始化失败，手动挂起I2C
+*/
+
 void MPU6050_Certain_Init(void)
 {
 	uint8_t bad_cnt = 0;

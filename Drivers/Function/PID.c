@@ -65,8 +65,8 @@ void PID_Speed(volatile PID_t *p_l, volatile PID_t *p_r ,float target_l, float t
 {
 	p_l->target = target_l;
 	p_r->target = target_r;
-	float u_l = rmp_pwm * target_l + PID_Update(&pid_left, speedData.rmp_l, target_l);
-	float u_r = rmp_pwm * target_r + PID_Update(&pid_right, speedData.rmp_r, target_r);
+	float u_l = rmp_pwm * target_l + PID_Update(p_l, speedData.rmp_l, target_l);
+	float u_r = rmp_pwm * target_r + PID_Update(p_r, speedData.rmp_r, target_r);
 	
 	if(u_l >  PWM_LIMIT) u_l =  PWM_LIMIT;
 	if(u_l < -PWM_LIMIT) u_l = -PWM_LIMIT;

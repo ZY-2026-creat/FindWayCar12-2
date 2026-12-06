@@ -706,6 +706,16 @@
               <FileType>5</FileType>
               <FilePath>..\Drivers\Function\FindLine.h</FilePath>
             </File>
+            <File>
+              <FileName>Task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\Function\Task.c</FilePath>
+            </File>
+            <File>
+              <FileName>Task.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Drivers\Function\Task.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

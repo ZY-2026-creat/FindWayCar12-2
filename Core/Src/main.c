@@ -27,6 +27,7 @@
 #include "MPU6050.h"
 #include "No_Mcu_Ganv_Grayscale_Sensor_Config.h"
 #include "FindLine.h"
+#include "Task.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -125,27 +126,26 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-	Speed_Init();
-	Motor_Start(0);
-	HAL_TIM_PeriodElapsedCallback(&htim1);
-	//MPU6050_Certain_Init();
-	//HAL_Delay(50);
-	//MPU6050_Calibrate();
-	//UART_Printf("%d\r\n", MPU6050_Read_Reg(MPU6050_WHO_AM_I));
-	Seensor_StartInit();
+	Total_Init();
+	//Problem_First();//问题1测试
 	
+	//Problem_Second();//问题二测试
+	Problem_Third();//问题三测试
   while (1)
   {
+		//MPU6050_Proc();
+		//Target_angle_turn(&pid_left, &pid_right, 150.0f);
+		//UART_Printf("%.2f,%.2f,%.2f\r\n", speedData.rmp_l, speedData.rmp_r, MPU6050_Yaw());
 		
 		//MPU6050_Proc();
-//		static uint32_t last_print = 0;
-//		if(HAL_GetTick() - last_print >= 10){ last_print = HAL_GetTick(); Speed_Printf(); }
-    No_Mcu_Ganv_Sensor_Task_Without_tick(&sensor);
-		Car_FindLine(&pid_left, &pid_right, &sensor);
-		UART_Printf("%d,%.2f,%.2f\r\n", 
-		Count_Weight(&sensor), speedData.rmp_l, speedData.rmp_r);
+		//static uint32_t last_print = 0;
+		//if(HAL_GetTick() - last_print >= 10){ last_print = HAL_GetTick(); MPU6050_Printf(); }
+    //No_Mcu_Ganv_Sensor_Task_Without_tick(&sensor);
+		//UART_Printf("%d,%d,%d,%d,%d,%d,%d,%d\r\n", 
+		//sensor.Normal_value[0], sensor.Normal_value[1],sensor.Normal_value[2],sensor.Normal_value[3],sensor.Normal_value[4],sensor.Normal_value[5],sensor.Normal_value[6],sensor.Normal_value[7]);
+		//Car_FindLine(&pid_left, &pid_right, &sensor);
 		
-		/* USER CODE END WHILE */
+    /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
   }
@@ -537,14 +537,19 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_3, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_3|GPIO_PIN_5, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, GPIO_PIN_12|GPIO_PIN_13|GPIO_PIN_14|GPIO_PIN_15
                           |GPIO_PIN_5, GPIO_PIN_RESET);
 
-  /*Configure GPIO pins : PA1 PA2 PA3 */
-  GPIO_InitStruct.Pin = GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_3;
+  /*Configure GPIO pins : PA1 PA2 PA3 PA4
+                           PA5 */
+  GPIO_InitStruct.Pin = GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_3|GPIO_PIN_4
+                          |GPIO_PIN_5;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;

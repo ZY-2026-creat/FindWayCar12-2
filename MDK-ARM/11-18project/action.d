@@ -40,3 +40,6 @@
 11-18project\action.o: ..\Drivers\Function\MPU6050.h
 11-18project\action.o: ../Drivers/CMSIS/Include/core_cm3.h
 11-18project\action.o: ..\Drivers\Function\UART.h
+11-18project\action.o: ..\Drivers\Function\No_Mcu_Ganv_Grayscale_Sensor_Config.h
+11-18project\action.o: D:\Hard_develop\keil5\Core\ARM\ARMCC\Bin\..\include\string.h
+11-18project\action.o: ..\Drivers\Function\adc.h

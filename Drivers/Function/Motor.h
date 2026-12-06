@@ -7,5 +7,6 @@ void Motor_Output_L(int16_t pwm);
 void Motor_Output_R(int16_t pwm);
 void Motor_Standby(void);
 void Motor_Start(int16_t pwm);
-
+void Motor_Brake(void);
+	
 #endif

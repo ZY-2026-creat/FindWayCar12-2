@@ -43,3 +43,5 @@
 11-18project\main.o: D:\Hard_develop\keil5\Core\ARM\ARMCC\Bin\..\include\string.h
 11-18project\main.o: ../Drivers/Function/adc.h
 11-18project\main.o: ../Drivers/Function/FindLine.h
+11-18project\main.o: ../Drivers/Function/Task.h
+11-18project\main.o: ../Drivers/Function/Action.h

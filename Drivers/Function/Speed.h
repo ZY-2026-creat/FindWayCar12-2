@@ -18,6 +18,10 @@ extern volatile uint32_t speed_last_r;
 extern volatile uint32_t speed_tick_l;
 extern volatile uint32_t speed_tick_r;
 
+extern TIM_HandleTypeDef htim3;
+extern TIM_HandleTypeDef htim4;
+extern TIM_HandleTypeDef htim1;
+extern UART_HandleTypeDef huart1;
 
 typedef struct{
 	float rmp_l;
