@@ -253,7 +253,7 @@ unsigned char Check_line(No_MCU_Sensor *sensor)
 	uint8_t n = 0;
 	for(uint8_t i = 0; i < 8; i++)
 	{
-		if(sensor->Normal_value[i] < 2000) n++;
+		if(sensor->Normal_value[i] < 2500) n++;
 	}
 	if(n > 0) return 1;//发现黑线(执行下一步)
 	else return 0;//没有发现黑线
@@ -306,6 +306,29 @@ unsigned char Show_Sign(uint8_t trigger, uint16_t stay_time)
 	return 0;
 }
 
+unsigned char Show_Sign_Light(uint16_t stay_time)
+{
+	static uint8_t  busy = 0;
+	static uint32_t on_tick = 0;
+
+	if(!busy)                       // 只在“空闲 + 有触发”时启动
+	{
+		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);     // LED 亮
+		on_tick = HAL_GetTick();
+		busy = 1;
+		return 0;
+	}
+
+	if(busy && (HAL_GetTick() - on_tick >= stay_time))
+	{
+		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);   // LED 灭
+		busy = 0;
+		return 1;
+	}
+
+	return 0;
+}
+
 /*信号-阻塞版本*/
 void Show_Sign_Block(uint16_t stay_time)
 {
@@ -314,4 +337,48 @@ void Show_Sign_Block(uint16_t stay_time)
 	HAL_Delay(stay_time);
 	HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_SET);     // BEEP 停
 	HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
+}
+
+/*串口输入路线函数，以及闪灯提示*/
+void Input_Line(uint8_t *buf, uint16_t len)
+{
+	UART_Printf("Choose three lines\r\n");
+	uint8_t send_sign = 0;
+	while(!send_sign)
+	{
+		if(HAL_UART_Receive(&huart1, buf, len, 100) == HAL_OK)
+		{
+			//先进行大小写转化
+			for(uint8_t i = 0; i < 3; i++)
+			{
+				if(buf[i] == 'L' || buf[i] == 'X')
+				{
+					buf[i] += 32;
+				}
+			}
+			uint8_t flag = 1;//作为循环的信号
+			for(uint8_t i = 0; i < 5 && flag; i++)
+			{
+				if(i < 3 && (buf[i] != 'l' && buf[i] != 'x'))
+				{
+						flag = 0;
+						break;
+				}
+				if(buf[3] != '\r' && buf[4] != '\n')
+				{
+					flag = 0;
+				}
+			}
+			if(flag == 1)
+			{
+				send_sign = 1;
+				UART_Printf("Input Succeeded\r\n");
+			}
+			if(flag == 0)
+			{
+				UART_Printf("Input Error\r\n");
+			}
+		}
+		Show_Sign_Light(100);//串口等待输入时，闪灯提示
+	}
 }

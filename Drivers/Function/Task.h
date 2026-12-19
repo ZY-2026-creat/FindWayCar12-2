@@ -11,6 +11,7 @@
 #include "No_Mcu_Ganv_Grayscale_Sensor_Config.h"
 #include "Action.h"
 #include "FindLine.h"
+#include "String.h"
 
 typedef enum{
 	S_Stay,
@@ -23,9 +24,16 @@ typedef enum{
 	S_Off_Find
 }State_Car;
 
+typedef enum{
+	Line_L,
+	Line_X
+}Problem_Line;
+
 unsigned char Total_Init(void);
 unsigned char Problem_First(void);
 unsigned char Problem_Second(void);
 unsigned char Problem_Third(void);
+unsigned char Problem_Fourth(void);
+unsigned char Problem_Fifth(void);
 
 #endif

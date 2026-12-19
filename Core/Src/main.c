@@ -28,6 +28,7 @@
 #include "No_Mcu_Ganv_Grayscale_Sensor_Config.h"
 #include "FindLine.h"
 #include "Task.h"
+#include "Key.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -126,11 +127,14 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-	Total_Init();
 	//Problem_First();//问题1测试
 	
 	//Problem_Second();//问题二测试
+	Total_Init();
 	Problem_Third();//问题三测试
+	//Problem_Fourth();
+	//UART_Printf("Choose line\r\n");
+	//Problem_Fifth();
   while (1)
   {
 		//MPU6050_Proc();
@@ -145,6 +149,22 @@ int main(void)
 		//sensor.Normal_value[0], sensor.Normal_value[1],sensor.Normal_value[2],sensor.Normal_value[3],sensor.Normal_value[4],sensor.Normal_value[5],sensor.Normal_value[6],sensor.Normal_value[7]);
 		//Car_FindLine(&pid_left, &pid_right, &sensor);
 		
+//		if(First_Key_Press() == 1)
+//		{
+//			UART_Printf("First_Key_Press\r\n");
+//		}
+//		if(Second_Key_Press() == 1)
+//		{
+//			UART_Printf("Second_Key_Press\r\n");
+//		}
+//		if(Third_Key_Press() == 1)
+//		{
+//			UART_Printf("Third_Key_Press\r\n");
+//		}
+//		if(Fourth_Key_Press() == 1)
+//		{
+//			UART_Printf("Fourth_Key_Press\r\n");
+//		}
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -562,6 +582,18 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : PA12 PA15 */
+  GPIO_InitStruct.Pin = GPIO_PIN_12|GPIO_PIN_15;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : PB3 PB4 */
+  GPIO_InitStruct.Pin = GPIO_PIN_3|GPIO_PIN_4;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */

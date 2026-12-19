@@ -16,5 +16,7 @@ void Target_angle_turn(volatile PID_t *pid_l,volatile PID_t *pid_r,float target_
 unsigned char Show_Sign(uint8_t trigger, uint16_t stay_time);
 unsigned char Lost_Find(volatile PID_t *pid_l,volatile PID_t *pid_r, No_MCU_Sensor *sensor);
 void Show_Sign_Block(uint16_t stay_time);
+unsigned char Show_Sign_Light(uint16_t stay_time);
+void Input_Line(uint8_t *buf, uint16_t len);
 
 #endif

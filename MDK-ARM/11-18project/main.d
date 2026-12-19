@@ -45,3 +45,4 @@
 11-18project\main.o: ../Drivers/Function/FindLine.h
 11-18project\main.o: ../Drivers/Function/Task.h
 11-18project\main.o: ../Drivers/Function/Action.h
+11-18project\main.o: ../Drivers/Function/Key.h

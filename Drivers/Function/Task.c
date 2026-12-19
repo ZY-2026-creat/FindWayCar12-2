@@ -2,6 +2,7 @@
 
 //状态机
 State_Car cur_state = S_Stay;
+Problem_Line cur_line;
 
 /*题目对应函数封装*/
 
@@ -26,6 +27,7 @@ void Sensor_while(void)
 	No_Mcu_Ganv_Sensor_Task_Without_tick(&sensor);
 }
 
+/*第一题*/
 unsigned char Problem_First(void)
 {
 	Total_Init();
@@ -53,6 +55,7 @@ unsigned char Problem_First(void)
 	return 1;
 }
 
+/*第二题*/
 unsigned char Problem_Second(void)
 {
 	Total_Init();
@@ -97,6 +100,7 @@ unsigned char Problem_Second(void)
 						{
 							Find_line_cnt = 0;
 							Off_line_cnt = 0;//进入循迹前将脱线计数清零
+							lost_sign = 0;
 							cur_state = S_FindLine;
 							Sign_Send = 1;
 							Action_Cnt++;
@@ -134,6 +138,20 @@ unsigned char Problem_Second(void)
 			{
 				Sensor_while();
 				walk_blindly_second(&pid_left, &pid_right);
+				if(!lost_sign)
+					{
+						Straight_lost_time = HAL_GetTick();
+						lost_sign = 1;
+					}
+					else
+					{
+						//一旦时间超过6.5s，进入找线状态
+						if(HAL_GetTick() - Straight_lost_time >= 6500)
+						{
+							cur_state = S_Off_Find;
+							lost_sign = 0;
+						}
+					}
 				if(Check_line(&sensor) == 1)
 					{
 						if(Find_line_cnt < 50) 
@@ -190,9 +208,10 @@ unsigned char Problem_Second(void)
 #define Target_yaw_1 -32.0f
 #define Target_yaw_2 -148.0f
 
+/*第三题*/
+/*由于第四题需要循环调用第三题所以需要单独加循环*/
 unsigned char Problem_Third(void)
 {
-	Total_Init();
 	cur_state = S_Turn_First;
 	uint8_t Find_line_cnt = 0;//找线确认
 	uint8_t Off_line_cnt = 0; //脱线确认
@@ -219,21 +238,38 @@ unsigned char Problem_Third(void)
 				{
 					Sensor_while();
 					walk_blindly_first(&pid_left, &pid_right, Target_yaw_1);
+					if(!lost_sign)
+					{
+						Straight_lost_time = HAL_GetTick();
+						lost_sign = 1;
+					}
+					else
+					{
+						//一旦时间超过6.5s，进入找线状态
+						if(HAL_GetTick() - Straight_lost_time >= 6500)
+						{
+							cur_state = S_Off_Find;
+							lost_sign = 0;
+						}
+					}
 					if(Check_line(&sensor) == 1)
 					{
-						if(Find_line_cnt < 50) 
-						{
-							Find_line_cnt++;
-							continue;
-						}
-						else
-						{
 							Find_line_cnt = 0;
 							Off_line_cnt = 0;//进入循迹前将脱线计数清零
+							lost_sign = 0;
 							cur_state = S_FindLine;
 							Sign_Send = 1;
 							Action_Cnt++;
-						}
+
+//						else
+//						{
+//							Find_line_cnt = 0;
+//							Off_line_cnt = 0;//进入循迹前将脱线计数清零
+//							lost_sign = 0;
+//							cur_state = S_FindLine;
+//							Sign_Send = 1;
+//							Action_Cnt++;
+//						}
 					}
 				}
 				break;
@@ -278,21 +314,35 @@ unsigned char Problem_Third(void)
 				{
 					Sensor_while();
 					walk_blindly_first(&pid_left, &pid_right, Target_yaw_2);
+					if(!lost_sign)
+					{
+						Straight_lost_time = HAL_GetTick();
+						lost_sign = 1;
+					}
+					else
+					{
+						//一旦时间超过6.5s，进入找线状态
+						if(HAL_GetTick() - Straight_lost_time >= 6500)
+						{
+							cur_state = S_Off_Find;
+							lost_sign = 0;
+						}
+					}
 					if(Check_line(&sensor) == 1)
 					{
-						if(Find_line_cnt < 50) 
-						{
-							Find_line_cnt++;
-							continue;
-						}
-						else
-						{
-							Find_line_cnt = 0;
-							Off_line_cnt = 0;//进入循迹前将脱线计数清零
-							cur_state = S_FindLine;
-							Sign_Send = 1;
-							Action_Cnt++;
-						}
+						Find_line_cnt = 0;
+						Off_line_cnt = 0;//进入循迹前将脱线计数清零
+						cur_state = S_FindLine;
+						Sign_Send = 1;
+						Action_Cnt++;
+//						else
+//						{
+//							Find_line_cnt = 0;
+//							Off_line_cnt = 0;//进入循迹前将脱线计数清零
+//							cur_state = S_FindLine;
+//							Sign_Send = 1;
+//							Action_Cnt++;
+//						}
 					}
 				}
 				break;
@@ -317,3 +367,60 @@ unsigned char Problem_Third(void)
 			}
 	}
 }
+
+unsigned char Problem_Fourth(void)
+{
+	Total_Init();
+	uint8_t i = 0;
+	for(i = 0; i < 4; i++)
+	{
+		Problem_Third();
+	}
+	return 1;
+}
+
+unsigned char Problem_Fifth(void)
+{
+	uint8_t buf[5] = {0};
+	Input_Line(buf, sizeof(buf));
+	uint8_t line_num = 0;
+	if(buf[line_num] == 'l') cur_line = Line_L;
+	else if(buf[line_num] == 'x') cur_line = Line_X;
+	else{
+		UART_Printf("Line_Input_Error\r\n");
+		return 0;
+	}
+	while(1)
+	{
+		if(line_num == 3)
+		{
+			Motor_Brake();
+			return 1;
+		}
+		switch(cur_line)
+		{
+			case Line_L:
+			{
+				Problem_Second();
+				line_num++;
+				if(buf[line_num] == 'l') cur_line = Line_L;
+				else if(buf[line_num] == 'x') cur_line = Line_X;
+			}
+			break;
+			case Line_X:
+			{
+				Problem_Third();
+				line_num++;
+				if(buf[line_num] == 'l') cur_line = Line_L;
+				else if(buf[line_num] == 'x') cur_line = Line_X;
+			}
+			break;
+		}	
+	}
+}
+
+unsigned char Problem_Sixth(void)
+{
+	
+}
+
